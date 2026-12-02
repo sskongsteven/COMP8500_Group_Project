@@ -49,12 +49,12 @@ menu and increment.
     │   ├── test_main_menu.py       Unit tests for the main menu
     │   └── test_web_app.py         Unit tests for the web interface
     └── docs/
-        ├── 03-modules.md         Reference for every public function
-        ├── 04-increment-1.md     Inventory workflow, test summary and limitations
-        ├── 05-increment-2.md     Order workflow, test summary and limitations
-        ├── 06-increment-3.md     Delivery workflow, test summary and limitations
-        ├── 07-menu-tests.md      Menu tests: the four suites and their results
-        └── 08-web-app-tests.md   Web interface tests: endpoints, workflow and reset
+        ├── 00-module-reference.md  Reference for every public function
+        ├── 01-increment-1.md       Inventory workflow, test summary and limitations
+        ├── 02-increment-2.md       Order workflow, test summary and limitations
+        ├── 03-increment-3.md       Delivery workflow, test summary and limitations
+        ├── 04-menu-tests.md        Menu tests: the four suites and their results
+        └── 05-web-app-tests.md     Web interface tests: endpoints, workflow and reset
 
 ## Requirements
 
@@ -68,7 +68,7 @@ The data files are opened by their relative paths (products.json and orders.json
     cd Products
     python main_menu.py
 
-All three areas are implemented. Product and Inventory Management covers viewing, adding products, updating details and changing stock. Order and Fulfilment Management offers view, pack, cancel and return; packing deducts the stock and writes both files. Delivery and Tracking Management offers view, assign, start, complete and tracking, and each delivery step moves the order on as well.
+All three areas are implemented. Product and Inventory Management covers viewing, adding products, updating details, changing stock and checking availability. Order and Fulfilment Management offers view, pack, cancel and return; packing deducts the stock and writes both files. Delivery and Tracking Management offers view, assign, start, complete and tracking, and each delivery step moves the order on as well.
 
 To use the browser interface instead of the console menus:
 
@@ -166,12 +166,12 @@ Orders are not created inside the application in this release; the menus work fr
 
 | Document | Contents |
 |---|---|
-| docs/03-modules.md | Public function reference: inputs, outputs, raised errors and side effects |
-| docs/04-increment-1.md | Inventory workflow, test summary and limitations |
-| docs/05-increment-2.md | Order workflow, test summary and limitations |
-| docs/06-increment-3.md | Delivery workflow, test summary and limitations |
-| docs/07-menu-tests.md | Menu test suites: what each covers and the results |
-| docs/08-web-app-tests.md | The web interface tests: endpoints, workflow and reset |
+| docs/00-module-reference.md | Public function reference: inputs, outputs, raised errors and side effects |
+| docs/01-increment-1.md | Inventory workflow, test summary and limitations |
+| docs/02-increment-2.md | Order workflow, test summary and limitations |
+| docs/03-increment-3.md | Delivery workflow, test summary and limitations |
+| docs/04-menu-tests.md | Menu test suites: what each covers and the results |
+| docs/05-web-app-tests.md | The web interface tests: endpoints, workflow and reset |
 
 ## Open items
 
