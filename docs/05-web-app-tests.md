@@ -2,7 +2,7 @@
 
 Group 65 · COMP 8500SEF Software Engineering · 28 November 2026
 
-The console menus are covered in `07-menu-tests.md`.
+The console menus are covered in `04-menu-tests.md`.
 This document covers the browser interface in `web_app.py`, which exposes the same modules over HTTP.
 Each test starts the server on a test port, sends real requests and checks the JSON it gets back and the data files it leaves behind.
 
