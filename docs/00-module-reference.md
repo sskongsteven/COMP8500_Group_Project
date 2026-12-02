@@ -1,5 +1,7 @@
 # Module Reference — Documentation
 
+Group 65 · COMP 8500SEF Software Engineering · 28 November 2026
+
 Every public function listed here exists in the repository at the time of writing.
 
 ## 1 storage.py
@@ -224,7 +226,7 @@ transitions only, Pending to Packed and Pending to Cancelled; the later states a
 |---|---|
 | Input | order_id; path: the order file; products_path: the product file to deduct from |
 | Returns | The updated order record, now Packed |
-| Raises | `ValueError`: "Order ID <id> was not found.", "Only Pending orders can be packed. Current: <status>", "Cannot pack an order with no items.", "Order item quantity must be greater than zero." or "Insufficient stock for <id>: required <n>, available <n>." |
+| Raises | `ValueError`: "Order ID <id> was not found.", "Only Pending orders can be packed. Current: <status>", "Cannot pack an order with no items.", "Order item quantity must be greater than zero.", "Insufficient stock for <id>: required <n>, available <n>.", `ValueError("Product <id> was not found")` from `find_product`, or validation errors from `valid_stock` for invalid item quantities |
 | Side effects | Subtracts the quantities from the products, appends an entry to `status_history`, then writes `products.json` and `orders.json` |
 
 ### cancel_order(order_id, path=ORDERS_FILE) -> Order
@@ -264,8 +266,8 @@ or written.
 | Item | Detail |
 |---|---|
 | Input | None — reads a row number from the console |
-| Returns | The chosen order ID; `"BACK"` when 0 is entered; `None` when there are no orders to show |
-| Raises | Nothing — an out-of-range entry prints a "Selection Rejected" message and the list is shown again |
+| Returns | The chosen order ID; `"BACK"` when 0 is entered; `None` when there are no orders to show or when running in Mock Mode |
+| Raises | Nothing — an out-of-range or non-integer entry prints a "Selection Rejected" message and prompts for the row number again without re-printing the list |
 | Side effects | Prints the numbered order list and reads console input; no file is written |
 
 ## 7 delivery.py
@@ -287,7 +289,7 @@ Packing. A delivery moves through `Unassigned`, `Assigned`, `In Transit` and `De
 
 | Item | Detail |
 |---|---|
-| Input | order_id; the delivery method is read from the console, and a driver ID when the method is Courier |
+| Input | order_id; the delivery method number (`1` for Courier, `2` for Self Pickup) is read from the console, followed by a driver list number (`1`–`3`, corresponding to D001–D003) when the method is Courier |
 | Returns | None — it prints "Delivery assigned successfully." |
 | Raises | `ValueError`: "Order not found.", "Only Packed orders can be assigned.", "Invalid delivery method." or "Invalid driver." |
 | Side effects | Sets the method, the driver and `delivery_status = "Assigned"`, moves the order to "Ready for Delivery", appends to `status_history` and writes `orders.json` |
@@ -330,6 +332,10 @@ Packing. A delivery moves through `Unassigned`, `Assigned`, `In Transit` and `De
 
 ## 8 delivery_menu.py
 
+At import time the module tries to import `delivery`. If that import fails it sets the internal
+reference to `None`, prints a warning and continues in Mock Mode, where choices are echoed but no
+delivery record is read or written.
+
 ### display_delivery_menu() -> None
 
 | Item | Detail |
@@ -354,8 +360,8 @@ Packing. A delivery moves through `Unassigned`, `Assigned`, `In Transit` and `De
 | Item | Detail |
 |---|---|
 | Input | None — reads a row number from the console |
-| Returns | The chosen order ID; `"BACK"` when 0 is entered; `None` when there are no orders to show |
-| Raises | Nothing — an out-of-range entry prints a "Selection Rejected" message and the list is shown again |
+| Returns | The chosen order ID; `"BACK"` when 0 is entered; `None` when there are no orders to show or when running in Mock Mode |
+| Raises | Nothing — an out-of-range or non-integer entry prints a "Selection Rejected" message and prompts for the row number again without re-printing the list |
 | Side effects | Prints the numbered order list and reads console input; no file is written |
 
 ## 9 common.py
@@ -434,7 +440,7 @@ path answers 404.
 |---|---|
 | Input | None |
 | Returns | None |
-| Raises | Nothing |
+| Raises | Nothing of its own; a damaged data file raises from `storage.py` |
 | Side effects | Reads both data files once and keeps a copy in memory, so the page can restore the starting data |
 
 ### build_state_payload() -> dict
