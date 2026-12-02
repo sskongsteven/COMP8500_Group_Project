@@ -39,7 +39,7 @@ Assigning also needs a valid method and, for Courier, a valid driver:
 | Input | Rule | Rejected with |
 |---|---|---|
 | Method | 1 for Courier, 2 for Self Pickup | "Invalid delivery method." |
-| Driver (Courier only) | must exist in the driver table D001-D003 | "Invalid driver." |
+| Driver (Courier only) | entered as a list number 1-3, corresponding to D001-D003 in the driver table | "Invalid driver." |
 | Order ID | must exist in `orders.json` | "Order not found." |
 
 Self Pickup records no driver: both `driver_id` and `driver_name` are set to `null`, so the delivery
