@@ -9,7 +9,7 @@ Each test starts the server on a test port, sends real requests and checks the J
 ## 1 Web interface
 
 The tests are implemented in `Products/test_web_app.py` with the `unittest` framework, in 5 test methods.
-The suite runs against a temporary copy of the data files, which it creates and deletes, and starts a server on a test port for the duration of each test.
+The suite runs against temporary sample data files, which it creates and deletes, and starts a server on a test port for the duration of each test.
 It can be run directly as a script or with `python -m unittest test_web_app`.
 
 | # | Test method | Expected result | Result |
@@ -20,4 +20,4 @@ It can be run directly as a script or with `python -m unittest test_web_app`.
 | 4 | `test_04_cancel_order_and_validation_errors` | A Pending order is cancelled, and an invalid request answers with an error instead of changing the data | PASS |
 | 5 | `test_05_reset_demo_restores_initial_snapshot` | `POST /api/reset` restores the starting products and orders | PASS |
 
-Overall: 5 of 5 passed. Each test starts its own server and a temporary copy of the data files.
+Overall: 5 of 5 passed. Each test starts its own server and temporary sample data files.
