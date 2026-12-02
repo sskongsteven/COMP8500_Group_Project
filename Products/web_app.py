@@ -518,7 +518,7 @@ HTML_PAGE = """<!DOCTYPE html>
 
     <nav class="tabs">
       <button class="tab-btn active" data-tab="inventory" onclick="switchTab('inventory')">1. Product &amp; Inventory</button>
-      <button class="tab-btn" data-tab="orders" onclick="switchTab('orders')">2. Orders &amp; Fulfillment</button>
+      <button class="tab-btn" data-tab="orders" onclick="switchTab('orders')">2. Orders &amp; Fulfilment</button>
       <button class="tab-btn" data-tab="delivery" onclick="switchTab('delivery')">3. Delivery &amp; Tracking</button>
     </nav>
 
@@ -571,7 +571,7 @@ HTML_PAGE = """<!DOCTYPE html>
     <section id="tab-orders" class="panel">
       <div class="card">
         <div class="card-header">
-          <h2>Customer Orders &amp; Fulfillment</h2>
+          <h2>Customer Orders &amp; Fulfilment</h2>
           <select id="order-status-filter" style="max-width:220px;" onchange="renderOrders()">
             <option value="ALL">All Statuses</option>
           </select>
