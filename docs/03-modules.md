@@ -1,8 +1,8 @@
-# 4 Module reference
+# 1 Module reference
 
 Every public function listed here exists in the repository at the time of writing.
 
-## 4.1 storage.py
+## 1.1 storage.py
 
 The module owns every read and write of the two JSON files.
 `load_products` and `save_products` work on `products.json`; `load_orders` and `save_orders` work on `orders.json`. Both pairs go through the private helpers `_load_records` and `_save_records`, which hold the missing-file, invalid-JSON and list checks.
@@ -43,7 +43,7 @@ The module owns every read and write of the two JSON files.
 | Raises | `OSError` from the write, not wrapped |
 | Side effects | Writes a temporary file in the same directory, syncs it, then replaces the target file in one step |
 
-## 4.2 inventory.py
+## 1.2 inventory.py
 
 **Convention:** the `valid_*` and `find_*` helpers are pure — they check or look up and return a
 value without touching the file. Only `add_product`, `update_product` and `change_stock` write to
@@ -149,7 +149,7 @@ being accepted as a smaller number.
 | Raises | `ValueError("Requested quantity must be greater than zero")` when the requested quantity is zero; the validation errors from `valid_stock` for negative, non-integer or boolean values; `ValueError("Product <id> was not found")` |
 | Side effects | Reads `products.json` but does not modify it |
 
-## 4.3 inventory_menu.py
+## 1.3 inventory_menu.py
 
 At import time the module tries to import `inventory`. If that import fails it sets the internal
 reference to `None`, prints a warning and continues in Mock Mode: the menu still displays and echoes
@@ -171,7 +171,7 @@ Numeric fields are converted with `int()` before they reach the inventory functi
 not a number is reported with Python's own message (`invalid literal for int() with base 10: ...`)
 rather than with a message from `valid_stock`.
 
-## 4.4 main_menu.py
+## 1.4 main_menu.py
 
 The module imports three menus at start-up: `inventory_menu` from Increment 1, `order_menu` from
 Increment 2 and `delivery_menu` from Increment 3.
@@ -193,7 +193,7 @@ Increment 2 and `delivery_menu` from Increment 3.
 | 0 | Exit | prints a closing message and leaves the loop |
 | other | Invalid | prints "Invalid option. Please select a number from the menu." |
 
-## 4.5 order.py
+## 1.5 order.py
 
 The module holds the order rules. It reads and writes through `storage.py`, takes the status values
 and the record types from `common.py`, and needs `inventory.py` to check stock. It owns two order
@@ -236,7 +236,7 @@ transitions only, Pending to Packed and Pending to Cancelled; the later states a
 | Raises | `ValueError`: "Order ID <id> was not found." or "Only Pending orders can be cancelled." |
 | Side effects | Appends an entry to `status_history`, writes `orders.json`, and does not touch stock |
 
-## 4.6 order_menu.py
+## 1.6 order_menu.py
 
 At import time the module tries to import `order`. If that import fails it sets the internal reference
 to `None`, prints a warning and continues in Mock Mode, where choices are echoed but no order is read
@@ -268,7 +268,7 @@ or written.
 | Raises | Nothing — an out-of-range entry prints a "Selection Rejected" message and the list is shown again |
 | Side effects | Prints the numbered order list and reads console input; no file is written |
 
-## 4.7 delivery.py
+## 1.7 delivery.py
 
 The module owns the delivery and tracking area. It reads and writes through `storage.py`, takes the
 status values and the record types from `common.py`, and applies the three order states that follow
@@ -328,7 +328,7 @@ Packing. A delivery moves through `Unassigned`, `Assigned`, `In Transit` and `De
 | Raises | `ValueError("Order not found.")` |
 | Side effects | Reads `orders.json` but does not modify it |
 
-## 4.8 delivery_menu.py
+## 1.8 delivery_menu.py
 
 ### display_delivery_menu() -> None
 
@@ -358,7 +358,7 @@ Packing. A delivery moves through `Unassigned`, `Assigned`, `In Transit` and `De
 | Raises | Nothing — an out-of-range entry prints a "Selection Rejected" message and the list is shown again |
 | Side effects | Prints the numbered order list and reads console input; no file is written |
 
-## 4.9 common.py
+## 1.9 common.py
 
 The module holds the values and record types that the other modules share, so a status string or a
 field name is written once. It also provides three factory functions, which return a fresh dictionary
@@ -404,7 +404,7 @@ checker; it performs no runtime validation, so the rules stay in `inventory.py`,
 | Raises | Nothing |
 | Side effects | None — it only builds a dictionary |
 
-## 4.10 web_app.py
+## 1.10 web_app.py
 
 The module serves a browser interface over the same `inventory.py`, `order.py` and `delivery.py`, so
 the console menus and the page change the same two data files. It starts an HTTP server on
