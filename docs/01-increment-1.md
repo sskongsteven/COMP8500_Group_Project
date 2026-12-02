@@ -6,7 +6,7 @@ Group 65 · COMP 8500SEF Software Engineering · 28 November 2026
 
 The program starts at `main_menu.py`, which offers three areas. This document covers the inventory
 area (option 1); options 2 and 3 open the order and delivery menus, which are documented in
-`05-increment-2.md` and `06-increment-3.md`. Inside the inventory submenu, all five operations follow
+`02-increment-2.md` and `03-increment-3.md`. Inside the inventory submenu, all five operations follow
 the same path: validate the input, load the data file, change the list in memory, save the file,
 report the result. Only "view inventory" and "check availability" read without writing.
 
