@@ -3,6 +3,30 @@
 # Prepared by Louis
 # Purpose: Verify that the Order & Fulfilment Module
 #          functions correctly using unittest.
+# Functions:
+#   - setUp()
+#   - tearDown()
+#   - _write_sample_data()
+#   - _set_order_status()
+#   - test_01_list_all_orders()
+#   - test_02_view_order_details()
+#   - test_03_mark_order_as_packed()
+#   - test_04_cancel_pending_order()
+#   - test_05_cancel_packed_order_rejected()
+#   - test_06_non_existing_order_rejected()
+#   - test_07_reopen_program_persistence()
+#   - test_08_cannot_pack_ready_for_delivery_order()
+#   - test_09_cannot_pack_out_for_delivery_order()
+#   - test_10_cannot_pack_delivered_order()
+#   - test_11_cannot_cancel_ready_for_delivery_order()
+#   - test_12_cannot_cancel_out_for_delivery_order()
+#   - test_13_cannot_cancel_delivered_order()
+#   - test_14_status_history_updated_on_pack()
+#   - test_15_empty_order_file()
+#   - test_16_performance_load_100_orders()
+#   - test_17_pack_order_deducts_stock()
+#   - test_18_pack_order_insufficient_stock_rejected()
+#   - test_19_pack_same_order_twice_rejected()
 # =========================================================
 
 import json
