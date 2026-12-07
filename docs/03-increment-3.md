@@ -74,11 +74,6 @@ with `python -m unittest test_increment3`.
 | 13 | `test_13_delivery_status_history_verification` | One entry per step, with timestamps | PASS |
 | 14 | `test_14_performance_load_100_delivery_orders` | 100 orders loaded within 2 seconds | PASS |
 
-Overall: 14 of 14 passed. The performance case loaded 100 delivery orders in 0.0009 seconds.
+Overall: 14 of 14 passed. The performance case loaded 100 delivery orders in 0.0005 seconds.
 
-## 3 Limitations
 
-| # | Limitation | Effect |
-|---|---|---|
-| 1 | A delivery is assigned once | The method and driver are set at assignment |
-| 2 | Drivers are a fixed list | The module recognises D001, D002 and D003; adding a driver requires a code change |
