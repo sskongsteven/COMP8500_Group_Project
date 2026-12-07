@@ -69,10 +69,6 @@ are never modified. It can be run directly as a script or with `python -m unitte
 | 18 | `test_18_pack_order_insufficient_stock_rejected` | Rejected, both files unchanged | PASS |
 | 19 | `test_19_pack_same_order_twice_rejected` | Rejected, stock deducted once only | PASS |
 
-Overall: 19 of 19 passed. The performance case loaded 100 orders in 0.0008 seconds.
+Overall: 19 of 19 passed. The performance case loaded 100 orders in 0.0005 seconds.
 
-## 3 Limitations
 
-| # | Limitation | Effect |
-|---|---|---|
-| 1 | An order is created outside the application | This increment works from the sample order file; manual entry is not supported |
