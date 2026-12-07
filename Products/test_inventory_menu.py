@@ -3,6 +3,11 @@
 # Prepared by Louis
 # Purpose: Verify that the Inventory Menu Module
 #          functions correctly using unittest.
+# Functions:
+#   - setUp()
+#   - tearDown()
+#   - test_view_add_update_stock_availability_and_exit()
+#   - test_invalid_choice_and_validation_rejection()
 # =========================================================
 
 import io

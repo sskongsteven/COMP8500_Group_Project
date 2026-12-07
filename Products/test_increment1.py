@@ -3,6 +3,21 @@
 # Prepared by Louis
 # Purpose: Verify that the Product & Inventory Module
 #          functions correctly using unittest.
+# Functions:
+#   - setUp()
+#   - tearDown()
+#   - test_01_add_valid_product()
+#   - test_02_add_product_empty_name_rejected()
+#   - test_03_add_product_negative_price_rejected()
+#   - test_04_add_product_negative_starting_stock_rejected()
+#   - test_05_update_product_information()
+#   - test_06_add_stock()
+#   - test_07_remove_more_stock_than_available_rejected()
+#   - test_08_update_non_existing_product_rejected()
+#   - test_09_check_product_availability()
+#   - test_10_close_and_reopen_persistence()
+#   - test_11_view_inventory()
+#   - test_12_performance_load_200_products()
 # =========================================================
 
 import time

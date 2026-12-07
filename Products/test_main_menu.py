@@ -3,6 +3,8 @@
 # Prepared by Louis
 # Purpose: Verify that the Main Menu Module
 #          functions correctly using unittest.
+# Functions:
+#   - display_main_menu()
 # =========================================================
 
 import io

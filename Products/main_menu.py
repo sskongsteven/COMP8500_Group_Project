@@ -5,6 +5,8 @@
 # Purpose: Provide the main entry point to the system and direct
 #          users to the Inventory, Order & Fulfilment, and
 #          Delivery & Tracking modules.
+# Functions:
+#   - display_main_menu()
 # ================================================================
 
 # Import the Inventory Menu module developed in Increment 1,
