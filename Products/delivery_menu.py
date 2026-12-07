@@ -1,3 +1,15 @@
+# =====================================================================
+# E-Shop Logistics Management System
+# Delivery & Tracking Console Menu Module
+# Prepared by Louis
+# Purpose: Provide the text-based console interface for viewing delivery
+#          details, assigning/starting/completing deliveries, and
+#          viewing order tracking using numbered order selection with
+#          [0] rollback, input validation, and Mock Mode fallback.
+# Functions:
+#   - select_order_from_list()
+#   - display_delivery_menu()
+# =====================================================================
 try:
     # Import the delivery functions from delivery.py
     import delivery as del_core
