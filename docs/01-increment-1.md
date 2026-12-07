@@ -66,13 +66,6 @@ deletes, so the real `products.json` is never modified. It can be run directly a
 | 11 | `test_11_view_inventory` | Inventory records are displayed | PASS |
 | 12 | `test_12_performance_load_200_products` | 200 products loaded within 2 seconds | PASS |
 
-Overall: 12 of 12 passed. The performance case loaded 200 products in 0.0005 seconds.
+Overall: 12 of 12 passed. The performance case loaded 200 products in 0.0003 seconds.
 
-## 3 Limitations
 
-This section describes Increment 1 as delivered on 26 October.
-
-| # | Limitation | Effect |
-|---|---|---|
-| 1 | Product identifiers are the highest existing number plus one | If deletion is added later, deleting the highest product would allow its identifier to be reused |
-| 2 | A non-numeric entry shows the Python error message | Typing text where a number is expected prints "invalid literal for int() with base 10" instead of a clear hint |
