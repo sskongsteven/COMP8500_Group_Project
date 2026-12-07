@@ -3,6 +3,15 @@
 # Prepared by Louis
 # Purpose: Verify that the Web Display & API Module
 #          functions correctly using unittest.
+# Functions:
+#   - setUp()
+#   - tearDown()
+#   - _request_json()
+#   - test_01_get_index_html_and_state()
+#   - test_02_product_crud_and_stock_adjustment()
+#   - test_03_end_to_end_order_and_delivery_lifecycle()
+#   - test_04_cancel_order_and_validation_errors()
+#   - test_05_reset_demo_restores_initial_snapshot()
 # =========================================================
 
 import json
