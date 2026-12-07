@@ -173,7 +173,4 @@ Orders are not created inside the application in this release; the menus work fr
 | docs/04-menu-tests.md | Menu test suites: what each covers and the results |
 | docs/05-web-app-tests.md | The web interface tests: endpoints, workflow and reset |
 
-## Open items
 
-1. Delivery management and order tracking are implemented; delivery assignment cannot be changed once made, and the driver list is fixed in the code.
-2. Manual order entry is not implemented; the order menus work from the sample order file.
