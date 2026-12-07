@@ -1,3 +1,15 @@
+# =====================================================================
+# E-Shop Logistics Management System
+# Shared Definitions Module
+# Prepared by Steven
+# Purpose: Define shared TypedDict record structures, status constants,
+#          and helper constructors used by all modules.
+# Functions:
+#   - new_product()
+#   - new_delivery()
+#   - new_status_history_entry()
+# =====================================================================
+
 """Shared record definitions and status values for all three increments.
 
 TypedDict describes ordinary JSON-compatible dictionaries; it does not perform

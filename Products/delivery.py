@@ -1,3 +1,17 @@
+# =====================================================================
+# E-Shop Logistics Management System
+# Delivery & Tracking Module
+# Prepared by Louis, Steven
+# Purpose: Manage delivery assignment, delivery progress, order
+#          tracking, and automatic order-status updates.
+# Functions:
+#   - find_order()
+#   - assign_delivery()
+#   - start_delivery()
+#   - complete_delivery()
+#   - view_delivery()
+#   - view_tracking()
+# =====================================================================
 from datetime import datetime
 from common import (
     Order, STATUS_PACKED, STATUS_READY_FOR_DELIVERY, STATUS_OUT_FOR_DELIVERY,

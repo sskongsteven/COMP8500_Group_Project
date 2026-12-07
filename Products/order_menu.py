@@ -1,3 +1,14 @@
+# =====================================================================
+# E-Shop Logistics Management System
+# Order & Fulfilment Console Menu Module
+# Prepared by ZhiYang, Steven
+# Purpose: Provide the console interface for viewing, packing, and
+#          cancelling customer orders with numbered selection and
+#          rollback navigation.
+# Functions:
+#   - select_order_from_list()
+#   - display_order_menu()
+# =====================================================================
 try:
     # Import the order functions from order.py
     import order as ord_core

@@ -1,3 +1,14 @@
+# =====================================================================
+# E-Shop Logistics Management System
+# Data Persistence Module
+# Purpose: Load and atomically save product and order records using
+#          local JSON files (products.json and orders.json).
+# Functions:
+#   - load_products()
+#   - save_products()
+#   - load_orders()
+#   - save_orders()
+# =====================================================================
 import json
 import os
 import tempfile

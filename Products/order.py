@@ -1,3 +1,16 @@
+# =====================================================================
+# E-Shop Logistics Management System
+# Order & Fulfilment Module
+# Prepared by ZhiYang, Steven
+# Purpose: Manage simulated customer orders, order packing with
+#          automatic inventory deduction, and pending-order
+#          cancellation.
+# Functions:
+#   - list_orders()
+#   - view_order_details()
+#   - pack_order()
+#   - cancel_order()
+# =====================================================================
 from datetime import datetime
 from common import (
     Order, STATUS_PENDING, STATUS_PACKED, STATUS_CANCELLED,

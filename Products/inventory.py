@@ -1,3 +1,20 @@
+# =====================================================================
+# E-Shop Logistics Management System
+# Product & Inventory Module
+# Prepared by Steven
+# Purpose: Manage product records, input validation, stock quantity
+#          adjustments, and stock availability checks.
+# Functions:
+#   - valid_name()
+#   - valid_price()
+#   - valid_stock()
+#   - find_product()
+#   - list_products()
+#   - add_product()
+#   - update_product()
+#   - change_stock()
+#   - check_availability()
+# =====================================================================
 from decimal import Decimal, InvalidOperation
 from common import new_product
 from storage import PRODUCTS_FILE, load_products, save_products
