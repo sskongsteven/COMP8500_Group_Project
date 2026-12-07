@@ -3,6 +3,9 @@
 # Prepared by Louis
 # Purpose: Verify that the Order Menu Module
 #          functions correctly using unittest.
+# Functions:
+#   - select_order_from_list()
+#   - display_order_menu()
 # =========================================================
 
 import io
