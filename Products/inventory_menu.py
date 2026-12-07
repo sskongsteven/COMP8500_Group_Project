@@ -1,3 +1,14 @@
+# =========================================================
+# Product & Inventory Menu Module
+#
+# Purpose:
+#   Provide the text-based console interface for viewing,
+#   adding, updating, adjusting stock, and checking
+#   product availability with input validation and Mock Mode.
+#
+# Functions:
+#   display_inventory_menu()
+# =========================================================
 try:
     # Import the inventory engineering core module provided by Steven
     import inventory as inv
