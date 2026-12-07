@@ -17,8 +17,9 @@ from pathlib import Path
 from common import Order, Product
 
 # Shared relative paths for the JSON data files.
-PRODUCTS_FILE = Path("products.json")
-ORDERS_FILE = Path("orders.json")
+BASE_DIR = Path(__file__).resolve().parent
+PRODUCTS_FILE = BASE_DIR / "products.json"
+ORDERS_FILE = BASE_DIR / "orders.json"
 
 
 def _load_records(path, record_name):
