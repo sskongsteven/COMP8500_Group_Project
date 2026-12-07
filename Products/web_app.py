@@ -1,3 +1,18 @@
+# =====================================================================
+# E-Shop Logistics Management System
+# Local Web Interface Module
+# Prepared by Steven
+# Purpose: Provide an optional local browser interface (127.0.0.1:8000)
+#          reusing the core Inventory, Order & Fulfilment, and
+#          Delivery & Tracking modules with thread-safe JSON persistence.
+# Functions:
+#          capture_initial_snapshot()
+#          assign_delivery_non_interactive()
+#          build_state_payload()
+#          LogisticsHandler (do_GET, do_POST, do_PUT)
+#          run_server()
+# =====================================================================
+
 from __future__ import annotations
 
 import contextlib
