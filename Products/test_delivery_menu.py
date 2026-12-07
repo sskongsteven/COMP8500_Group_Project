@@ -1,3 +1,17 @@
+# =========================================================
+# Unit Tests for delivery_menu.py (unittest)
+# Prepared by Chen Zhiyang
+#
+# Purpose:
+#   Verify that the Delivery & Tracking Menu Module
+#   functions correctly using mocked console inputs.
+#
+# Functions:
+#   test_01_view_delivery_details_and_back_navigation()
+#   test_02_full_delivery_workflow_and_tracking()
+#   test_03_reject_assigning_pending_order()
+#   test_04_select_order_from_list_rollback_and_invalid_inputs()
+# =========================================================
 import io
 import unittest
 from contextlib import redirect_stdout
