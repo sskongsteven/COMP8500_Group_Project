@@ -157,17 +157,30 @@ At import time the module tries to import `inventory`. If that import fails it s
 reference to `None`, prints a warning and continues in Mock Mode: the menu still displays and echoes
 each choice, but no data is read or written.
 
+### select_product_from_list() -> str | None
+
+| Item | Detail |
+|---|---|
+| Input | None — reads a row number from the console |
+| Returns | The chosen product ID; `"BACK"` when 0 is entered; `None` when there are no products to show or when running in Mock Mode |
+| Raises | Nothing — an out-of-range or non-integer entry prints a "Selection Rejected" message and prompts for the row number again without re-printing the list |
+| Side effects | Prints the numbered product list (`[1]`–`[N]`) with `[0] Return to Inventory Menu (Cancel and Go Back)` and reads console input; no file is written |
+
+Used by options 3 (Update Product Information), 4 (Change Stock) and 5 (Check Product Availability) so staff select an existing product from a numbered list rather than typing a product ID manually.
+
 ### display_inventory_menu() -> None
 
 | Item | Detail |
 |---|---|
-| Input | None — the function reads the menu choice and the field values from the console |
+| Input | None — the function reads the menu choice, the product selection (via `select_product_from_list()` for options 3–5) and the field values from the console |
 | Returns | None — it returns when option 6 is chosen |
 | Raises | Nothing itself. A `ValueError` from the inventory functions is caught and printed with a prefix (`Input Rejected`, `Update Aborted`, `Adjustment Refused`, `Query Denied`); option 1 catches any exception and prints a system error |
 | Side effects | Reads console input, prints the menu and results, and calls the inventory functions, which may write `products.json` |
 
 The menu offers six choices: view inventory, add product, update product information, change stock,
-check availability and return to the main menu. Option 6 leaves the loop and returns to `main_menu.py`.
+check availability and return to the main menu. Options 3, 4 and 5 call `select_product_from_list()`
+first and return to the inventory menu if `"BACK"` or `None` is returned. Option 6 leaves the loop
+and returns to `main_menu.py`.
 
 Numeric fields are converted with `int()` before they reach the inventory functions, so text that is
 not a number is reported with Python's own message (`invalid literal for int() with base 10: ...`)
